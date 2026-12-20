@@ -1,6 +1,8 @@
 # 1. How do you call your workflow?
 name: First Job # individual
-# 2. When is the workflow triggered? workflow_dispatch -> manual click on "run workflow" in Actions section
+# 2. When is the workflow triggered? 
+# workflow_dispatch -> manual click on "run workflow" in Actions section
+# workflow_call -> triggered when called by workflow of another repo
 on: workflow_call
 # 3. Which jobs will be executed in this workflow?
 jobs:
