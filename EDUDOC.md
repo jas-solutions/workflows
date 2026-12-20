@@ -28,15 +28,15 @@ jobs:
 ### Workflow Triggers
 There are several possibilities to trigger a workflow. The key to choose a trigger is called `on` 
 
-| Event | Wann wird es getriggert? | Typischer Einsatz |
+| Event | When is it triggered? | Typical use case |
 | --- | --- | --- |
-| `push` | Sobald Commits oder Tags in das Repository gepusht werden. | Tests, Linting, Docker-Build & Push nach `ghcr.io` |
-| `pull_request` | Wenn ein PR geöffnet, aktualisiert (`synchronize`) oder wiedereröffnet (`reopened`) wird. Läuft im Kontext des PR-Branches ohne Zugriff auf Repo-Secrets (sicher bei Forks). | CI-Checks, Code-Quality vor dem Merge |
-| `pull_request_target` | Ähnlich wie `pull_request`, läuft aber im Kontext des Ziel-Branches (mit Zugriff auf Secrets). Vorsicht: Sicherheitsrisiko bei untrusted Forks! | PR-Labels setzen oder Kommentare von Bots bei externen PRs |
-| `workflow_dispatch` | Manuell über den „Run workflow“-Button im Actions-Tab (oder via GitHub CLI/API). Unterstützt optionale `inputs`. | Manuelle Deployments, Wartungs-Skripte, Debugging |
-| `schedule` | Zeitgesteuert über POSIX-Cron-Syntax (läuft immer in UTC). | Nächtliche Security-Scans, Backups, Reports |
-| `workflow_run` | Wenn ein anderer Workflow einen bestimmten Status erreicht (z. B. `completed` oder `requested`). | Workflows verketten (z. B. Build fertig → Deploy starten) |
-| `workflow_call` | Wenn dieser Workflow von einem anderen Workflow aufgerufen wird. | Wiederverwendbare (Reusable) Workflows / Templates |
-| `repository_dispatch` | Durch ein externes Event via GitHub REST API (Webhook). | Externe Tools, die einen Build/Deploy anstoßen sollen |
-| `release` | Wenn ein Release erstellt, veröffentlicht (`published`), bearbeitet etc. wird. | Versionierung, Release-Notes, produktive Deployments |
-| `issues` / `issue_comment` | Wenn Issues erstellt/bearbeitet/gelabelt werden oder jemand ein Issue/einen PR kommentiert. | Issue-Triage, automatische Antworten, ChatOps-Befehle |
+| `push` | Whenever commits or tags are pushed to the repository. | Tests, linting, Docker build & push to `ghcr.io` |
+| `pull_request` | When a PR is opened, updated (`synchronize`), or reopened (`reopened`). Runs in the context of the PR branch without access to repo secrets (safe for forks). | CI checks, code quality before merging |
+| `pull_request_target` | Similar to `pull_request`, but runs in the context of the **base/target branch** (with access to secrets). *Caution: Security risk with untrusted forks!* | Setting PR labels or bot comments on external PRs |
+| `workflow_dispatch` | **Manually** via the "Run workflow" button in the Actions tab (or via GitHub CLI/API). Supports optional `inputs`. | Manual deployments, maintenance scripts, debugging |
+| `schedule` | **Scheduled** using POSIX cron syntax (always runs in UTC). | Nightly security scans, backups, reports |
+| `workflow_run` | When **another workflow** reaches a specific status (e.g., `completed` or `requested`). | Chaining workflows (e.g., build finished → start deploy) |
+| `workflow_call` | When this workflow is **called** by another workflow. | Reusable workflows / templates |
+| `repository_dispatch` | By an **external event** via the GitHub REST API (webhook). | External tools triggering a build or deploy |
+| `release` | When a release is created, published (`published`), edited, etc. | Versioning, release notes, production deployments |
+| `issues` / `issue_comment` | When issues are created/edited/labeled or someone comments on an issue or PR. | Issue triage, automated replies, ChatOps commands |
