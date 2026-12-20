@@ -1,7 +1,7 @@
 # 1. How do you call your workflow?
 name: First Job # individual
-# 2. When is the workflow triggered?
-on: workflow_call
+# 2. When is the workflow triggered? workflow_dispatch -> manual click on "run workflow" in Actions section
+on: workflow_dispatch
 # 3. Which jobs will be executed in this workflow?
 jobs:
 # 4. What is the name of the job?
